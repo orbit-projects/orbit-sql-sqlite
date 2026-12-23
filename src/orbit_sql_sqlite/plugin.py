@@ -70,11 +70,11 @@ class SQLitePlugin(Plugin):
         """Run a bounded, read-only local database check and release its worker."""
         database_path = self._config.database_path
         if database_path != ":memory:" and not Path(database_path).is_file():
-            return ControlResult("SQLite database file does not exist.", succeeded=False)
+            return ControlResult(summary="SQLite database file does not exist.", succeeded=False)
         async with self._database() as database:
             await database.execute("PRAGMA query_only = ON")
             await database.fetch_one("SELECT 1")
-        return ControlResult("SQLite database is reachable.")
+        return ControlResult(summary="SQLite database is reachable.")
 
 
 __all__ = ["SQLitePlugin"]
