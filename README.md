@@ -8,9 +8,10 @@ contracts are installed from this package chain.
 integration imported from `orbit_sql_sqlite.plugin` and installed with the `[core]` extra.
 
 ```bash
-pip install orbit-data orbit-sql orbit-sql-sqlite
-# Add the Core lifecycle plugin only when the application uses it:
-pip install 'orbit-sql-sqlite[core]'
+# Run from the Orbit workspace root after checking out these sibling repositories.
+python -m pip install -e ./orbit-data -e ./orbit-sql -e ./orbit-sql-sqlite
+# For the Core lifecycle plugin, install Core and the optional extra too:
+python -m pip install -e ./orbit-core -e ./orbit-data -e ./orbit-sql -e './orbit-sql-sqlite[core]'
 ```
 
 `SQLitePlugin` registers a lazy resource at `orbit_sql.SQL_DATABASE_KEY`. It opens the connection
