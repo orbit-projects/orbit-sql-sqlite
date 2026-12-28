@@ -278,6 +278,52 @@ async def test_cancelled_inflight_worker_operation_rolls_back_before_unlocking(
     assert [row["value"] for row in rows] == [2]
 
 
+async def test_cancelled_transaction_begin_rolls_back_before_next_standalone_write(
+    tmp_path, monkeypatch
+) -> None:
+    """Cancellation after worker BEGIN must not leave later writes inside an open transaction."""
+    path = tmp_path / "cancelled-begin.sqlite"
+    database = SQLiteDatabase(path)
+    await database.execute("CREATE TABLE values_table (value INTEGER NOT NULL)")
+    begin_started = threading.Event()
+    release_begin = threading.Event()
+    original_begin = database._begin_sync
+
+    def delayed_begin() -> None:
+        begin_started.set()
+        if not release_begin.wait(timeout=5):
+            raise TimeoutError("Test did not release the SQLite begin worker.")
+        original_begin()
+
+    monkeypatch.setattr(database, "_begin_sync", delayed_begin)
+
+    async def open_transaction() -> None:
+        async with database.transaction():
+            raise AssertionError("The cancelled transaction body must not run.")
+
+    owner = asyncio.create_task(open_transaction())
+    try:
+        assert await asyncio.to_thread(begin_started.wait, 2)
+        owner.cancel()
+        await asyncio.sleep(0)
+        assert not owner.done()
+    finally:
+        release_begin.set()
+
+    with pytest.raises(asyncio.CancelledError):
+        await owner
+
+    await database.execute("INSERT INTO values_table VALUES ($1)", (7,))
+    await database.aclose()
+
+    reopened = SQLiteDatabase(path)
+    try:
+        row = await reopened.fetch_one("SELECT value FROM values_table")
+        assert row is not None and row["value"] == 7
+    finally:
+        await reopened.aclose()
+
+
 async def test_transaction_holds_connection_against_interleaving_tasks(database) -> None:
     """Independent tasks cannot accidentally execute inside another task's transaction."""
     await database.execute("CREATE TABLE values_table (value INTEGER NOT NULL)")

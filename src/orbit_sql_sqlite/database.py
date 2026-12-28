@@ -119,8 +119,10 @@ class SQLiteDatabase:
         transaction = _SQLiteTransaction(self)
         try:
             self._ensure_open()
-            await self._run(self._begin_sync)
             transaction._active = True
+            # _run drains worker work before propagating cancellation. Mark the transaction active
+            # first so a cancellation after SQLite executes BEGIN still reaches the rollback path.
+            await self._run(self._begin_sync)
             yield transaction
         except BaseException:
             if transaction._active:
