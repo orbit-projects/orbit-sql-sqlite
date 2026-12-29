@@ -4,6 +4,7 @@ Notable changes to `orbit-sql-sqlite` are recorded here.
 
 ## Unreleased
 
+- Remove workspace-specific installation commands from public guides.
 - Roll back a transaction when cancellation arrives while the worker is executing `BEGIN`.
 - Initial release notes for the async SQLite adapter, including serialized worker-thread access,
   bounded results, explicit transaction scopes, and cancellation-safe connection ownership.

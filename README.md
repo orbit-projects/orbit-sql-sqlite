@@ -7,12 +7,8 @@ contracts are installed from this package chain.
 `SQLiteDatabase` and `SQLiteAdapter` work without Core; `SQLitePlugin` is an optional lifecycle
 integration imported from `orbit_sql_sqlite.plugin` and installed with the `[core]` extra.
 
-```bash
-# Run from the Orbit workspace root after checking out these sibling repositories.
-python -m pip install -e ./orbit-data -e ./orbit-sql -e ./orbit-sql-sqlite
-# For the Core lifecycle plugin, install Core and the optional extra too:
-python -m pip install -e ./orbit-core -e ./orbit-data -e ./orbit-sql -e './orbit-sql-sqlite[core]'
-```
+Install Orbit Data, Orbit SQL, and this provider from the package source selected for the
+application. Add the optional `core` extra only when using `SQLitePlugin` with Orbit Core.
 
 `SQLitePlugin` registers a lazy resource at `orbit_sql.SQL_DATABASE_KEY`. It opens the connection
 on first operation and Core closes it during application shutdown. Each database object owns one
@@ -43,7 +39,10 @@ Licensed under Apache-2.0.
 
 ## Documentation
 
-The package-specific guides cover [architecture](docs/architecture/overview.md), [operations and security](docs/operations/README.md), and [development](docs/development/README.md), with [security guidance](docs/security/overview.md). The [documentation index](docs/README.md) links to the full package overview and project policies.
+Read the [architecture](docs/architecture/overview.md),
+[operations and security](docs/operations/README.md), and
+[development](docs/development/README.md) guides. The [security guide](docs/security/overview.md)
+covers deployment controls. The [documentation index](docs/README.md) links to project policies.
 
 See the [changelog](CHANGELOG.md) for release history.
 

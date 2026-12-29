@@ -4,13 +4,8 @@
 connection and one dedicated worker thread per `SQLiteDatabase`; the connection opens lazily on the
 first operation. It does not own a process pool or provide server-database coordination.
 
-Install the Core runtime, SQL contract, and adapter explicitly:
-
-```bash
-python -m pip install orbit-data orbit-sql orbit-sql-sqlite
-# Add the Core lifecycle plugin only when the application uses it:
-python -m pip install 'orbit-sql-sqlite[core]'
-```
+Install Orbit Data, Orbit SQL, and this provider from the package source configured for the
+deployment. Add the `[core]` extra when using the Core lifecycle plugin.
 
 ## Configure the database resource
 

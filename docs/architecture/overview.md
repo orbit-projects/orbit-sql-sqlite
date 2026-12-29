@@ -9,11 +9,8 @@ contracts are installed from this package chain.
 `SQLiteDatabase` and `SQLiteAdapter` work without Core; `SQLitePlugin` is an optional lifecycle
 integration imported from `orbit_sql_sqlite.plugin` and installed with the `[core]` extra.
 
-```bash
-pip install orbit-data orbit-sql orbit-sql-sqlite
-# Add the Core lifecycle plugin only when the application uses it:
-pip install 'orbit-sql-sqlite[core]'
-```
+Install Orbit Data, Orbit SQL, and this provider from the package source selected for the
+application. Add the `[core]` extra only when the application uses the lifecycle plugin.
 
 `SQLitePlugin` registers a lazy resource at `orbit_sql.SQL_DATABASE_KEY`. It opens the connection
 on first operation and Core closes it during application shutdown. Each database object is bound to
@@ -55,7 +52,7 @@ Declared dependencies do not mean that optional providers or services are bundle
 
 ## Implementation layout
 
-Representative implementation files in this checkout:
+Representative source modules:
 
 - `src/orbit_sql_sqlite/__init__.py`
 - `src/orbit_sql_sqlite/adapter.py`
