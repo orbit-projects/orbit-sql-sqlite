@@ -39,26 +39,11 @@ build. It supports Python 3.11 through 3.14.
 
 Licensed under Apache-2.0.
 
-## Declared dependencies
+## Runtime dependencies
 
-The following dependency declarations come from the checked-in manifests. Optional groups and development dependencies are called out separately.
-
-### `pyproject.toml`
-- `orbit-sql>=0.1.0a1,<0.2`
-- Optional `core` extra: `orbit-core>=0.1.0a1,<0.2` for `SQLitePlugin`.
-- Development dependencies: Core for plugin tests, plus pytest, pytest-asyncio, Ruff, and mypy.
-
-Declared dependencies do not mean that optional providers or services are bundled with this package.
-
-## Implementation layout
-
-Representative source modules:
-
-- `src/orbit_sql_sqlite/__init__.py`
-- `src/orbit_sql_sqlite/adapter.py`
-- `src/orbit_sql_sqlite/config.py`
-- `src/orbit_sql_sqlite/database.py`
-- `src/orbit_sql_sqlite/plugin.py`
+The adapter requires the provider-neutral `orbit-sql` contract. Its database driver comes from
+Python's standard library. The Core lifecycle plugin is an optional integration and requires Orbit
+Core; neither optional component is bundled with the standalone adapter.
 
 ## Public contract and scope
 
