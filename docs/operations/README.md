@@ -68,7 +68,7 @@ failure behavior for the actual filesystem before release.
 
 ## Release validation
 
-The local suite verifies transaction cleanup, cancellation draining, persistence, parameter
-binding, result limits, safe errors, and Core resource shutdown. It does not validate backup/restore,
-power-loss behavior, filesystem permissions, multi-process contention, network filesystems, or a
-production host. Review those deployment-specific properties separately.
+Repository tests include cases for transaction cleanup, cancellation draining, persistence, parameter
+binding, result limits, safe errors, and Core resource shutdown. They do not establish backup/restore,
+power-loss behavior, filesystem permissions, multi-process contention, network filesystems, or
+production-host behavior. Review those deployment-specific properties separately.

@@ -1,6 +1,6 @@
 # Orbit SQL SQLite: development
 
-This package declares support for `>=3.11,<3.15` in `pyproject.toml`. That declaration is distinct from evidence that hosted CI ran.
+The package supports Python 3.11 through 3.14. That declaration is distinct from evidence that hosted CI ran.
 
 Use the checks for each language manifest present in this repository:
 
